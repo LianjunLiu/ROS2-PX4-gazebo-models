@@ -1,0 +1,650 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="warehouse_static_complex">
+
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+
+    <!-- Real warehouse roof, restored from aws-robotics/aws-robomaker-small-
+         warehouse-world (model aws_robomaker_warehouse_RoofB_01).  The PX4-shipped
+         industrial-warehouse world is the "no_roof" variant: it keeps the 9 m
+         WallB_01 wall but drops the roof, so the upward MID360S FOV sees empty sky
+         and locks LIVO at takeoff.  This roof sits at z 9.0-10.1 m (on the walls,
+         above the 8.5 m light) and is a real truss/panel roof, not a flat plane. -->
+    <model name="aws_robomaker_warehouse_RoofB_01_001">
+      <include>
+        <uri>model://aws_robomaker_warehouse_RoofB_01</uri>
+      </include>
+      <pose>0 0 0 0 0 0</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_ShelfF_01_001">
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfF_01</uri>
+      </include>
+      <pose>-5.795143 -0.956635 0 0 0 0</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_WallB_01_001">
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_WallB_01</uri>
+      </include>
+    </model>
+    <model name="aws_robomaker_warehouse_ShelfE_01_001">
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfE_01</uri>
+      </include>
+      <pose>6.500 0.57943 0 0 0 0</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_ShelfE_01_002">
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfE_01</uri>
+      </include>
+      <pose>6.500 -4.827049 0 0 0 0</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_ShelfE_01_003">
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfE_01</uri>
+      </include>
+      <pose>6.500 -8.6651 0 0 0 0</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_ShelfD_01_001">
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfD_01</uri>
+      </include>
+      <pose>6.500 -1.242668 0 0 0 0</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_ShelfD_01_002">
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfD_01</uri>
+      </include>
+      <pose>6.500 -3.038551 0 0 0 0</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_ShelfD_01_003">
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ShelfD_01</uri>
+      </include>
+      <pose>6.500 -6.750542 0 0 0 0</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_GroundB_01_001">
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_GroundB_01</uri>
+      </include>
+      <pose>0.0 0.0 -0.090092 0 0 0</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_Lamp_01_005">
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_Lamp_01</uri>
+      </include>
+      <pose>0 0 -4 0 0 0</pose>
+    </model>
+
+    <model name='aws_robomaker_warehouse_ClutteringA_01_016'>
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringA_01</uri>
+      </include>
+      <pose>5.300 9.400 0 0 0 0</pose>
+    </model>
+
+    <model name='aws_robomaker_warehouse_ClutteringA_01_017'>
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringA_01</uri>
+      </include>
+      <pose>2.950 9.400 0 0 0 0</pose>
+    </model>
+
+
+    <model name="aws_robomaker_warehouse_ClutteringC_01_027">
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri>
+      </include>
+      <pose>6.000 3.800 0 0 0 0</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_ClutteringC_01_028">
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri>
+      </include>
+      <pose>6.000 6.200 0 0 0 0</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_ClutteringC_01_029">
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri>
+      </include>
+      <pose>0.600 9.400 0 0 0 0</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_ClutteringC_01_030">
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri>
+      </include>
+      <pose>-1.750 9.400 0 0 0 0</pose>
+    </model>
+
+    <model name="aws_robomaker_warehouse_ClutteringC_01_032">
+      <include>
+        <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/aws_robomaker_warehouse_ClutteringC_01</uri>
+      </include>
+      <pose>-4.150 9.400 0 0 0 0</pose>
+    </model>
+
+
+    <light name="Warehouse_CeilingLight_003" type="point">
+      <pose>0 0 8.5 0 0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>80</range>
+        <constant>0.3</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>1</cast_shadows>
+      <direction>0.1 0.1 -1</direction>
+    </light>
+
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>47.397971057728974</latitude_deg>
+      <longitude_deg>8.546163739800146</longitude_deg>
+      <elevation>0</elevation>
+    </spherical_coordinates>
+    <model name="base_rear_box_01">
+      <static>true</static>
+      <pose>-3.800 -10.100 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.2 0.6 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.2 0.6 1.2</size></box></geometry>
+          <material>
+            <ambient>0.52 0.4 0.27 1</ambient>
+            <diffuse>0.52 0.4 0.27 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="base_rear_box_02">
+      <static>true</static>
+      <pose>-1.400 -10.100 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.2 0.6 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.2 0.6 1.2</size></box></geometry>
+          <material>
+            <ambient>0.42 0.34 0.25 1</ambient>
+            <diffuse>0.42 0.34 0.25 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="base_rear_box_03">
+      <static>true</static>
+      <pose>1.000 -10.100 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.2 0.6 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.2 0.6 1.2</size></box></geometry>
+          <material>
+            <ambient>0.52 0.4 0.27 1</ambient>
+            <diffuse>0.52 0.4 0.27 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="base_rear_box_04">
+      <static>true</static>
+      <pose>3.400 -10.100 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.2 0.6 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.2 0.6 1.2</size></box></geometry>
+          <material>
+            <ambient>0.42 0.34 0.25 1</ambient>
+            <diffuse>0.42 0.34 0.25 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- benchmark static obstacles -->
+    <model name="bench_static_01">
+      <static>true</static>
+      <pose>0.000 -8.000 1.200 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.55 0.45 0.3 1</ambient>
+            <diffuse>0.55 0.45 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_02">
+      <static>true</static>
+      <pose>2.200 -8.000 1.200 0 0 0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.35 0.4 0.5 1</ambient>
+            <diffuse>0.35 0.4 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_03">
+      <static>true</static>
+      <pose>-2.200 -6.000 1.200 0 0 -0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.55 0.45 0.3 1</ambient>
+            <diffuse>0.55 0.45 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_04">
+      <static>true</static>
+      <pose>0.000 -6.000 1.200 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.35 0.4 0.5 1</ambient>
+            <diffuse>0.35 0.4 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_05">
+      <static>true</static>
+      <pose>2.200 -6.000 1.200 0 0 0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.55 0.45 0.3 1</ambient>
+            <diffuse>0.55 0.45 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_06">
+      <static>true</static>
+      <pose>-2.200 -4.000 1.200 0 0 -0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.35 0.4 0.5 1</ambient>
+            <diffuse>0.35 0.4 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_07">
+      <static>true</static>
+      <pose>0.000 -4.000 1.200 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.55 0.45 0.3 1</ambient>
+            <diffuse>0.55 0.45 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_08">
+      <static>true</static>
+      <pose>2.200 -4.000 1.200 0 0 0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.35 0.4 0.5 1</ambient>
+            <diffuse>0.35 0.4 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_09">
+      <static>true</static>
+      <pose>-2.200 -2.000 1.200 0 0 -0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.55 0.45 0.3 1</ambient>
+            <diffuse>0.55 0.45 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_10">
+      <static>true</static>
+      <pose>0.000 -2.000 1.200 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.35 0.4 0.5 1</ambient>
+            <diffuse>0.35 0.4 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_11">
+      <static>true</static>
+      <pose>2.200 -2.000 1.200 0 0 0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.55 0.45 0.3 1</ambient>
+            <diffuse>0.55 0.45 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_12">
+      <static>true</static>
+      <pose>-2.200 0.000 1.200 0 0 -0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.35 0.4 0.5 1</ambient>
+            <diffuse>0.35 0.4 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_13">
+      <static>true</static>
+      <pose>2.200 0.000 1.200 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.55 0.45 0.3 1</ambient>
+            <diffuse>0.55 0.45 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_14">
+      <static>true</static>
+      <pose>-2.200 2.000 1.200 0 0 0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.35 0.4 0.5 1</ambient>
+            <diffuse>0.35 0.4 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_15">
+      <static>true</static>
+      <pose>0.000 2.000 1.200 0 0 -0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.55 0.45 0.3 1</ambient>
+            <diffuse>0.55 0.45 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_16">
+      <static>true</static>
+      <pose>2.200 2.000 1.200 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.35 0.4 0.5 1</ambient>
+            <diffuse>0.35 0.4 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_17">
+      <static>true</static>
+      <pose>-2.200 4.000 1.200 0 0 0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.55 0.45 0.3 1</ambient>
+            <diffuse>0.55 0.45 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_18">
+      <static>true</static>
+      <pose>0.000 4.000 1.200 0 0 -0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.35 0.4 0.5 1</ambient>
+            <diffuse>0.35 0.4 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_19">
+      <static>true</static>
+      <pose>2.200 4.000 1.200 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.55 0.45 0.3 1</ambient>
+            <diffuse>0.55 0.45 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_20">
+      <static>true</static>
+      <pose>-2.200 6.000 1.200 0 0 0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.35 0.4 0.5 1</ambient>
+            <diffuse>0.35 0.4 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_21">
+      <static>true</static>
+      <pose>0.000 6.000 1.200 0 0 -0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.55 0.45 0.3 1</ambient>
+            <diffuse>0.55 0.45 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_22">
+      <static>true</static>
+      <pose>2.200 6.000 1.200 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.35 0.4 0.5 1</ambient>
+            <diffuse>0.35 0.4 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_23">
+      <static>true</static>
+      <pose>-2.200 8.000 1.200 0 0 0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.55 0.45 0.3 1</ambient>
+            <diffuse>0.55 0.45 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_24">
+      <static>true</static>
+      <pose>0.000 8.000 1.200 0 0 -0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.35 0.4 0.5 1</ambient>
+            <diffuse>0.35 0.4 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_25">
+      <static>true</static>
+      <pose>2.200 8.000 1.200 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.55 0.45 0.3 1</ambient>
+            <diffuse>0.55 0.45 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_26">
+      <static>true</static>
+      <pose>0.000 -9.000 1.200 0 0 0.150</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.35 0.4 0.5 1</ambient>
+            <diffuse>0.35 0.4 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
