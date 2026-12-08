@@ -424,7 +424,7 @@
     </model>
     <model name="bench_static_13">
       <static>true</static>
-      <pose>2.600 4.000 1.200 0 0 0.000</pose>
+      <pose>-2.600 6.000 1.200 0 0 0.000</pose>
       <link name="link">
         <collision name="collision">
           <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
@@ -440,7 +440,7 @@
     </model>
     <model name="bench_static_14">
       <static>true</static>
-      <pose>-2.600 6.000 1.200 0 0 0.000</pose>
+      <pose>2.600 6.000 1.200 0 0 0.000</pose>
       <link name="link">
         <collision name="collision">
           <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
@@ -456,7 +456,7 @@
     </model>
     <model name="bench_static_15">
       <static>true</static>
-      <pose>2.600 6.000 1.200 0 0 0.000</pose>
+      <pose>-2.600 8.000 1.200 0 0 0.000</pose>
       <link name="link">
         <collision name="collision">
           <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
@@ -472,7 +472,7 @@
     </model>
     <model name="bench_static_16">
       <static>true</static>
-      <pose>-2.600 8.000 1.200 0 0 0.000</pose>
+      <pose>2.600 8.000 1.200 0 0 0.000</pose>
       <link name="link">
         <collision name="collision">
           <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
@@ -488,22 +488,6 @@
     </model>
     <model name="bench_static_17">
       <static>true</static>
-      <pose>2.600 8.000 1.200 0 0 0.000</pose>
-      <link name="link">
-        <collision name="collision">
-          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
-        </collision>
-        <visual name="visual">
-          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
-          <material>
-            <ambient>0.55 0.45 0.3 1</ambient>
-            <diffuse>0.55 0.45 0.3 1</diffuse>
-          </material>
-        </visual>
-      </link>
-    </model>
-    <model name="bench_static_18">
-      <static>true</static>
       <pose>0.000 -8.000 1.200 0 0 0.000</pose>
       <link name="link">
         <collision name="collision">
@@ -518,7 +502,7 @@
         </visual>
       </link>
     </model>
-    <model name="bench_static_19">
+    <model name="bench_static_18">
       <static>true</static>
       <pose>0.000 8.000 1.200 0 0 0.000</pose>
       <link name="link">
@@ -534,9 +518,25 @@
         </visual>
       </link>
     </model>
-    <model name="bench_static_20">
+    <model name="bench_static_19">
       <static>true</static>
       <pose>4.600 -8.000 1.200 0 0 0.000</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
+          <material>
+            <ambient>0.35 0.4 0.5 1</ambient>
+            <diffuse>0.35 0.4 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="bench_static_20">
+      <static>true</static>
+      <pose>2.600 -8.000 1.200 0 0 0.000</pose>
       <link name="link">
         <collision name="collision">
           <geometry><box><size>0.6 0.6 2.4</size></box></geometry>
